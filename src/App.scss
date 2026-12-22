@@ -26,7 +26,7 @@
 @media (min-width: breakpoints.$sidebar) {
   .cv-shell {
     display: grid;
-    grid-template-columns: min(var(--cv-sidebar-width), 25%) minmax(0, 1fr);
+    grid-template-columns: max-content minmax(0, 1fr);
     align-items: start;
   }
 }

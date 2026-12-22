@@ -25,11 +25,10 @@
   --cv-space-xxl: 5rem;
   --cv-measure: 68ch;
   --cv-shell-max: 80rem;
-  --cv-sidebar-width: 16rem;
   --cv-sidebar-breakpoint: #{breakpoints.$sidebar};
   --cv-control-hit: 2.75rem;
   --cv-icon-size: 1.125rem;
-  --cv-radius-round: 50%;
+  --cv-radius-full: calc(var(--cv-control-hit) / 2 + var(--cv-rule-width));
   --cv-rule-width: 1px;
   --cv-mark-width: 3px;
   --cv-focus-width: 2px;

@@ -1,3 +1,5 @@
+@use '../styles/breakpoints';
+
 .language-selector {
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -9,9 +11,10 @@
   gap: var(--cv-space-xs);
   inline-size: max-content;
   max-inline-size: 100%;
-  padding-inline-start: var(--cv-space-sm);
+  padding-inline: var(--cv-space-sm);
   border: var(--cv-rule-width) solid var(--cv-control-rule);
-  background-color: var(--cv-bg);
+  border-radius: var(--cv-radius-full);
+  background-color: var(--cv-control-fill);
   color: var(--cv-ink);
 }
 
@@ -28,8 +31,22 @@
   padding-inline: var(--cv-space-xs);
   border: 0;
   color: var(--cv-ink);
-  background-color: var(--cv-bg);
+  background-color: transparent;
+  writing-mode: inherit;
   cursor: pointer;
+}
+
+.language-selector__select:focus-visible {
+  outline: none;
+}
+
+.language-selector__field:has(.language-selector__select:focus-visible) {
+  outline: var(--cv-focus-width) solid var(--cv-accent);
+  outline-offset: var(--cv-focus-offset);
+}
+
+.language-selector__select option {
+  background-color: var(--cv-bg);
 }
 
 .language-selector__fallback {
@@ -37,4 +54,15 @@
   flex-wrap: wrap;
   gap: var(--cv-space-xs) var(--cv-space-sm);
   margin-block-start: var(--cv-space-xs);
+}
+
+@media (min-width: breakpoints.$sidebar) {
+  .language-selector__field {
+    writing-mode: sideways-lr;
+  }
+
+  .language-selector__fallback {
+    flex-direction: column;
+    max-inline-size: calc(var(--cv-control-hit) + var(--cv-space-md));
+  }
 }

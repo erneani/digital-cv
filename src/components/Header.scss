@@ -41,21 +41,26 @@
     grid-template-rows: auto 1fr auto 1fr;
     min-block-size: 100vh;
     padding-block: var(--cv-space-xl);
-    padding-inline: clamp(var(--cv-space-sm), 2vw, var(--cv-space-lg));
+    padding-inline: var(--cv-space-sm);
     border-block-end: 0;
     border-inline-end: var(--cv-rule-width) solid var(--cv-rule);
   }
 
+  .cv-header__preferences {
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
   .cv-header__current {
     grid-row: 3;
-    justify-self: end;
+    justify-self: center;
     max-inline-size: 45vh;
     margin: 0;
     padding-inline: 0;
     padding-block-end: var(--cv-space-sm);
     border-inline-start: 0;
     border-block-end: var(--cv-mark-width) solid var(--cv-accent);
-    writing-mode: vertical-rl;
+    writing-mode: sideways-lr;
   }
 }
 

@@ -4,7 +4,7 @@
 
 - Chromium loaded each locale and the design reference directly. `/dsgn` redirects to its static directory index without hydration errors.
 - Keyboard navigation reached the skip link and moved focus to the CV. Section links moved focus to visible destinations; the sidebar updated its current-section marker.
-- All three locales reflowed at 320 CSS pixels with the native selector, round theme button, and horizontal current-section label. Chromium verified the vertical label on desktop, preservation of the section fragment when switching locale, and the no-script locale links. The English CV and `/dsgn` also reflowed at 200% root text size in an 800 CSS-pixel viewport in the earlier layout.
+- All three locales reflowed at 320 CSS pixels with the native selector, round theme button, and horizontal current-section label. Chromium verified the −90-degree label and selector in a content-sized desktop rail (63 CSS pixels at a 1200-pixel viewport), preservation of the section fragment when switching locale, and the no-script locale links. The English CV and `/dsgn` also reflowed at 200% root text size in an 800 CSS-pixel viewport in the earlier layout.
 - Explicit themes persisted across reloads. Resetting to System restored OS preference changes; the `/dsgn` color values updated to match. Reduced motion disabled smooth scrolling.
 - Accent-on-paper contrast was 6.54:1 (light) and 7.97:1 (dark). Muted text measured 8.03:1 and 9.42:1, and control outlines measured 5.21:1 and 5.73:1.
 - Axe reported no violations in its WCAG-tagged automated rules for the three locales and `/dsgn`, in both light and dark.

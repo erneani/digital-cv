@@ -7,7 +7,7 @@ Let recruiters skim and navigate a single-column CV comfortably on different dev
 ## ADDED Requirements
 
 ### Requirement: Responsive single-column CV
-The CV SHALL display approved sections vertically in one reading column. A wide-screen sidebar SHALL show the language selector, theme button, and one 90-degree current-section label centered along the vertical rail. On narrow screens, the controls and current section SHALL appear horizontally in a compact top bar. Neither layout SHALL list all sections.
+The CV SHALL display approved sections vertically in one reading column. A wide-screen rail SHALL size to its controls plus padding, not a fixed column width. It SHALL show a rounded language selector and one centered current-section label, both rotated −90 degrees, plus an upright circular theme button. On narrow screens, the controls and current section SHALL appear horizontally in a compact top bar. Neither layout SHALL list all sections.
 
 #### Scenario: Visitor uses a narrow viewport
 - **WHEN** the viewport narrows to 320 CSS pixels

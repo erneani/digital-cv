@@ -10,7 +10,7 @@ export const tokenGroups = [
       ['--cv-rule', 'Decorative dividers', 'rule'],
       ['--cv-control-rule', 'Interactive control edges', 'control'],
       ['--cv-accent', 'Links, active marks and focus', 'accent'],
-      ['--cv-control-fill', 'Tinted background for the round theme button', 'control-fill'],
+      ['--cv-control-fill', 'Tinted background for both preference controls', 'control-fill'],
     ],
   },
   {
@@ -41,7 +41,6 @@ export const tokenGroups = [
       ['--cv-space-xxl', 'Wide page insets'],
       ['--cv-measure', 'Maximum reading measure'],
       ['--cv-shell-max', 'Page frame'],
-      ['--cv-sidebar-width', 'Desktop navigation rail'],
       ['--cv-sidebar-breakpoint', 'Switch to desktop navigation'],
     ],
   },
@@ -62,7 +61,7 @@ export const tokenGroups = [
     tokens: [
       ['--cv-control-hit', 'Minimum control height'],
       ['--cv-icon-size', 'Control icon size'],
-      ['--cv-radius-round', 'Circular theme button'],
+      ['--cv-radius-full', 'Circular button and language-selector pill'],
       ['--cv-focus-width', 'Keyboard focus outline'],
       ['--cv-focus-offset', 'Space outside the focused control'],
     ],
