@@ -1,12 +1,12 @@
-import { useTranslation } from 'react-i18next'
-import type { CVData } from '../types/cv'
+import { labelsFor } from '../i18n'
+import type { CVData, Locale } from '../types/cv'
 import ProfileSection from './sections/ProfileSection'
 import ExperienceSection from './sections/ExperienceSection'
 import EducationSection from './sections/EducationSection'
 import './CV.scss'
 
-export default function CV({ data }: { data: CVData }) {
-  const { t } = useTranslation()
+export default function CV({ data, locale }: { data: CVData; locale: Locale }) {
+  const { sections } = labelsFor(locale)
 
   return (
     <main className="cv">
@@ -18,10 +18,10 @@ export default function CV({ data }: { data: CVData }) {
       />
       <ExperienceSection
         entries={data.experience}
-        title={t('sections.experience')}
-        technologiesLabel={t('sections.technologies')}
+        title={sections.experience}
+        technologiesLabel={sections.technologies}
       />
-      <EducationSection entries={data.education} title={t('sections.education')} />
+      <EducationSection entries={data.education} title={sections.education} />
     </main>
   )
 }

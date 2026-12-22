@@ -1,4 +1,5 @@
-import { useTranslation } from 'react-i18next'
+import { labelsFor } from '../i18n'
+import { localeRoutes, locales } from '../routing'
 import type { Locale } from '../types/cv'
 import './Header.scss'
 
@@ -6,42 +7,37 @@ interface HeaderProps {
   theme: 'light' | 'dark'
   onThemeToggle: () => void
   locale: Locale
-  onLocaleChange: (locale: Locale) => void
 }
 
-const LOCALES: Locale[] = ['en', 'pt-br', 'es']
-const LOCALE_LABEL_KEYS: Record<Locale, string> = {
-  en: 'header.lang_en',
-  'pt-br': 'header.lang_pt',
-  es: 'header.lang_es',
-}
-
-export default function Header({ theme, onThemeToggle, locale, onLocaleChange }: HeaderProps) {
-  const { t } = useTranslation()
+export default function Header({ theme, onThemeToggle, locale }: HeaderProps) {
+  const { header } = labelsFor(locale)
   const isDark = theme === 'dark'
 
   return (
     <header className="cv-header">
-      <select
-        value={locale}
-        onChange={(e) => onLocaleChange(e.target.value as Locale)}
-        aria-label="Select language"
-        className="cv-header__control"
-      >
-        {LOCALES.map((l) => (
-          <option key={l} value={l}>
-            {t(LOCALE_LABEL_KEYS[l])}
-          </option>
-        ))}
-      </select>
-
+      <nav className="cv-header__languages" aria-label={header.language}>
+        {locales.map((language) => {
+          const route = localeRoutes[language]
+          return (
+            <a
+              key={language}
+              href={route.path}
+              lang={route.language}
+              hrefLang={route.language}
+              aria-current={language === locale ? 'true' : undefined}
+            >
+              {route.label}
+            </a>
+          )
+        })}
+      </nav>
       <button
         onClick={onThemeToggle}
         aria-pressed={isDark}
-        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        aria-label={isDark ? header.switch_light : header.switch_dark}
         className="cv-header__control"
       >
-        {isDark ? t('header.theme_dark') : t('header.theme_light')}
+        {isDark ? header.theme_dark : header.theme_light}
       </button>
     </header>
   )

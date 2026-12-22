@@ -1,25 +1,36 @@
 import { useEffect, useState } from 'react'
 
 type Theme = 'light' | 'dark'
-
 const STORAGE_KEY = 'cv-theme'
 
-function getInitialTheme(): Theme {
-  const stored = localStorage.getItem(STORAGE_KEY)
-  if (stored === 'light' || stored === 'dark') return stored
+function preferredTheme(): Theme {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved === 'light' || saved === 'dark') return saved
+  } catch {
+    // Storage can be unavailable; the system choice still works.
+  }
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme)
+  const [theme, setTheme] = useState<Theme>('light')
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme)
-    localStorage.setItem(STORAGE_KEY, theme)
-  }, [theme])
+    const preferred = preferredTheme()
+    document.documentElement.dataset.theme = preferred
+    setTheme(preferred)
+  }, [])
 
   function toggle() {
-    setTheme((t) => (t === 'light' ? 'dark' : 'light'))
+    const next = theme === 'light' ? 'dark' : 'light'
+    document.documentElement.dataset.theme = next
+    setTheme(next)
+    try {
+      localStorage.setItem(STORAGE_KEY, next)
+    } catch {
+      // The selected theme still applies for the current page.
+    }
   }
 
   return { theme, toggle }

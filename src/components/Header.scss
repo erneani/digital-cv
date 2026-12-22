@@ -9,6 +9,16 @@
   font-size: var(--cv-text-sm);
 }
 
+.cv-header__languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cv-space-sm) var(--cv-space-md);
+}
+
+.cv-header__languages [aria-current] {
+  font-weight: 700;
+}
+
 .cv-header__control {
   padding: var(--cv-space-xs) var(--cv-space-sm);
   border: 1px solid var(--cv-rule);

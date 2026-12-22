@@ -1,11 +1,22 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import './styles/main.scss'
-import './i18n'
-import App from './App.tsx'
+import App from './App'
+import { localeForPath, localeRoutes } from './routing'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')
+if (!root) throw new Error('Missing application root')
+
+const locale = localeForPath(window.location.pathname)
+document.documentElement.lang = localeRoutes[locale].language
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App locale={locale} />
+  </StrictMode>
 )
+
+if (root.hasChildNodes()) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}

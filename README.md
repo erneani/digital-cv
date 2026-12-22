@@ -17,7 +17,7 @@ Before opening a PR, run:
 npm run check
 ```
 
-`npm run check` runs formatting, import boundaries, lint, tests, TypeScript, and the production build. Use `npm run format` to fix formatting.
+`npm run check` runs formatting, import boundaries, lint, tests, TypeScript, and the production build. The build generates and verifies static pages for `/`, `/en/`, `/pt-br/`, and `/es/` in `dist/`, including localized SEO metadata and the sitemap. Use `npm run preview` to serve the generated pages locally and `npm run format` to fix formatting.
 
 Keep changes small and open PRs from short-lived branches into `main`. Use Conventional Commits and SemVer for releases.
 

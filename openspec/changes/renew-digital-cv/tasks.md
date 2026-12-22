@@ -15,8 +15,8 @@
 
 ## 3. Build crawlable localized pages
 
-- [ ] 3.1 Configure Vite to generate static HTML for `/`, `/en/`, `/pt-br/`, and `/es/`, with shared React rendering and hydration. Add built-artifact checks for each route, visible CV text without JavaScript, root English without redirect, and correct localized routes on direct entry.
-- [ ] 3.2 Generate localized titles, descriptions and social metadata, canonical and reciprocal alternate links, and the production sitemap. Verify that each canonical route appears once in the sitemap and every alternate maps to a real localized page. Wire static-output verification into CI.
+- [x] 3.1 Configure Vite to generate static HTML for `/`, `/en/`, `/pt-br/`, and `/es/`, with shared React rendering and hydration. Add built-artifact checks for each route, visible CV text without JavaScript, root English without redirect, and correct localized routes on direct entry.
+- [x] 3.2 Generate localized titles, descriptions and social metadata, canonical and reciprocal alternate links, and the production sitemap. Verify that each canonical route appears once in the sitemap and every alternate maps to a real localized page. Wire static-output verification into CI.
 
 ## 4. Build the reading experience and `/dsgn`
 

@@ -1,16 +1,19 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import '../i18n'
 import Header from './Header'
 
-const defaults = { onThemeToggle: vi.fn(), locale: 'en', onLocaleChange: vi.fn() } as const
+const defaults = { onThemeToggle: vi.fn(), locale: 'en' } as const
 
 describe('Header', () => {
-  it('renders three language options', () => {
+  it('renders a real link to every language and marks the current language', () => {
     render(<Header {...defaults} theme="light" />)
-    expect(screen.getByRole('combobox', { name: /language/i })).toBeInTheDocument()
-    expect(screen.getAllByRole('option')).toHaveLength(3)
+    expect(screen.getByRole('link', { name: 'English' })).toHaveAttribute('aria-current', 'true')
+    expect(screen.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+      '/en/',
+      '/pt-br/',
+      '/es/',
+    ])
   })
 
   it('reflects the theme and calls the toggle', async () => {

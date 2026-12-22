@@ -1,10 +1,10 @@
 {
   "header": {
+    "language": "Idioma",
     "theme_light": "Claro",
     "theme_dark": "Escuro",
-    "lang_en": "English",
-    "lang_pt": "Português",
-    "lang_es": "Español"
+    "switch_light": "Mudar para o modo claro",
+    "switch_dark": "Mudar para o modo escuro"
   },
   "sections": {
     "experience": "Experiência",

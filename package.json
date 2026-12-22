@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/verify-static.mjs",
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt src scripts .github *.json *.ts index.html AGENTS.md README.md",
     "format:check": "npm run format -- --check",
@@ -16,10 +16,8 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "i18next": "^26.3.4",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "react-i18next": "^17.0.8"
+    "react-dom": "^19.2.7"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.9.1",
