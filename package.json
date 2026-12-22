@@ -1,12 +1,16 @@
 {
   "name": "digital-cv",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "lint": "oxlint",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt src scripts .github *.json *.ts index.html AGENTS.md README.md",
+    "format:check": "npm run format -- --check",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "check": "npm run format:check && npm run check:boundaries && npm run lint && npm test && npm run build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -28,6 +32,7 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.3",
     "jsdom": "^27.0.1",
+    "oxfmt": "0.84.0",
     "oxlint": "^1.71.0",
     "tailwindcss": "^4.3.2",
     "typescript": "~6.0.2",

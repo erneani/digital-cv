@@ -19,7 +19,7 @@ export function useTheme() {
   }, [theme])
 
   function toggle() {
-    setTheme(t => (t === 'light' ? 'dark' : 'light'))
+    setTheme((t) => (t === 'light' ? 'dark' : 'light'))
   }
 
   return { theme, toggle }

@@ -33,12 +33,12 @@ export default function Header({
     >
       <select
         value={locale}
-        onChange={e => onLocaleChange(e.target.value as Locale)}
+        onChange={(e) => onLocaleChange(e.target.value as Locale)}
         aria-label="Select language"
         className="bg-transparent text-[var(--cv-ink-muted)] border-none cursor-pointer"
         style={{ fontFamily: 'inherit', fontSize: 'inherit' }}
       >
-        {LOCALES.map(l => (
+        {LOCALES.map((l) => (
           <option key={l} value={l}>
             {t(LOCALE_LABEL_KEYS[l])}
           </option>

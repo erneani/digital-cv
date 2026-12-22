@@ -18,7 +18,8 @@ export default function ProfileSection({ name, title, contact, about }: ProfileS
         {contact.location && <span> · {contact.location}</span>}
         {contact.github && (
           <span>
-            {' '}·{' '}
+            {' '}
+            ·{' '}
             <a
               href={`https://${contact.github}`}
               target="_blank"
@@ -31,7 +32,8 @@ export default function ProfileSection({ name, title, contact, about }: ProfileS
         )}
         {contact.linkedin && (
           <span>
-            {' '}·{' '}
+            {' '}
+            ·{' '}
             <a
               href={`https://${contact.linkedin}`}
               target="_blank"

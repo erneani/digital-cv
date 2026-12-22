@@ -28,9 +28,7 @@ export default function ProjectsSection({ entries, title = 'Projects' }: Project
           <p className="text-[0.9rem] text-[var(--cv-ink)] mt-1 mb-2 leading-relaxed">
             {entry.description}
           </p>
-          <p className="text-[0.85rem] text-[var(--cv-ink-muted)]">
-            {entry.techStack.join(' · ')}
-          </p>
+          <p className="text-[0.85rem] text-[var(--cv-ink-muted)]">{entry.techStack.join(' · ')}</p>
         </div>
       ))}
     </SectionWrapper>

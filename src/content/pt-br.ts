@@ -104,9 +104,7 @@ const ptBr: CVData = {
     'Matemática discreta e grafos.',
     'Desempenho de algoritmos e notação assintótica.',
   ],
-  community: [
-    'Placeholder: adicione suas contribuições comunitárias aqui.',
-  ],
+  community: ['Placeholder: adicione suas contribuições comunitárias aqui.'],
 }
 
 export default ptBr

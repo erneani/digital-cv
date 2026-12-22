@@ -14,9 +14,9 @@ npm run dev
 Before opening a PR, run:
 
 ```sh
-npm run lint
-npm test
-npm run build
+npm run check
 ```
+
+`npm run check` runs formatting, import boundaries, lint, tests, TypeScript, and the production build. Use `npm run format` to fix formatting.
 
 Keep changes small and open PRs from short-lived branches into `main`. Use Conventional Commits and SemVer for releases. Deployment to GitHub Pages is a separately approved operation; ordinary development should not publish changes.

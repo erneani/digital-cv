@@ -104,9 +104,7 @@ const en: CVData = {
     'Discrete mathematics and graphs.',
     'Algorithm performance and asymptotic notation.',
   ],
-  community: [
-    'Placeholder: add your community contributions here.',
-  ],
+  community: ['Placeholder: add your community contributions here.'],
 }
 
 export default en

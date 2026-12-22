@@ -4,7 +4,7 @@
 
 - [x] 1.1 Verify the current `main` and `origin/legacy` refs; preserve pre-renewal `main` at `legacy-pre-renewal` without rewriting history. Verify the snapshot resolves to the recorded baseline and the existing legacy ref is unchanged.
 - [x] 1.2 Write `AGENTS.md` and update the contributor README with the module map, unit-test expectations, named constants and design tokens, lint and spacing rules, small Conventional Commits, short-lived PRs into `main`, and SemVer releases. Verify every documented local check against the repository scripts.
-- [ ] 1.3 Add deterministic formatting, TypeScript, Oxlint, Vitest, and import-boundary checks; run them on pull requests. Prove that a deliberate boundary violation and a formatting violation fail locally, then remove the temporary violations.
+- [x] 1.3 Add deterministic formatting, TypeScript, Oxlint, Vitest, and import-boundary checks; run them on pull requests. Prove that a deliberate boundary violation and a formatting violation fail locally, then remove the temporary violations.
 - [ ] 1.4 Gate Pages deployment before merging feature work. Separate PR checks from explicitly approved production publication; verify an ordinary PR or unapproved `main` update cannot replace the Pages release. Document the release trigger and permissions.
 
 ## 2. Implement the approved editorial baseline

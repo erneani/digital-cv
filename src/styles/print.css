@@ -5,16 +5,16 @@
 
   /* Force light theme regardless of data-theme attribute */
   :root,
-  [data-theme="dark"] {
-    --cv-bg: #F8F6F1 !important;
-    --cv-ink: #1C1B19 !important;
-    --cv-ink-muted: #5C5A55 !important;
-    --cv-rule: #C8C5BE !important;
+  [data-theme='dark'] {
+    --cv-bg: #f8f6f1 !important;
+    --cv-ink: #1c1b19 !important;
+    --cv-ink-muted: #5c5a55 !important;
+    --cv-rule: #c8c5be !important;
   }
 
   body {
-    background-color: #F8F6F1 !important;
-    color: #1C1B19 !important;
+    background-color: #f8f6f1 !important;
+    color: #1c1b19 !important;
   }
 
   @page {

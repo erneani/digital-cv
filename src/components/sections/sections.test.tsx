@@ -10,14 +10,7 @@ import en from '../../content/en'
 
 describe('ProfileSection', () => {
   it('renders name as h1 and contact email', () => {
-    render(
-      <ProfileSection
-        name={en.name}
-        title={en.title}
-        contact={en.contact}
-        about={en.about}
-      />,
-    )
+    render(<ProfileSection name={en.name} title={en.title} contact={en.contact} about={en.about} />)
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Vinícius Ernani')
     expect(screen.getByText('Senior Software Engineer')).toBeInTheDocument()
     expect(screen.getByText(en.contact.email)).toBeInTheDocument()

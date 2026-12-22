@@ -16,7 +16,7 @@ Today `src/App.tsx` composes the CV, `src/components/sections/` renders content,
 
 ## Quality
 
-- Run `npm ci`, `npm run lint`, `npm test`, and `npm run build` before review. Keep Vitest unit tests near the code and use Testing Library to assert behavior, not implementation details. Check localized and accessibility-sensitive behavior in the browser as well.
+- Run `npm ci` and `npm run check` before review. Keep Vitest unit tests near the code and use Testing Library to assert behavior, not implementation details. Check localized and accessibility-sensitive behavior in the browser as well.
 - Keep formatting consistent. Run the same formatting and architecture checks locally that CI runs, and resolve warnings before asking for review.
 - Keep functions small and purposeful. Give recurring values meaningful names or use shared design tokens. Localize public labels, avoid magic numbers and strings, and remove dead or duplicated logic.
 

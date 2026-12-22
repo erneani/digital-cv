@@ -104,9 +104,7 @@ const es: CVData = {
     'Matemáticas discretas y grafos.',
     'Rendimiento de algoritmos y notación asintótica.',
   ],
-  community: [
-    'Placeholder: agrega tus contribuciones a la comunidad aquí.',
-  ],
+  community: ['Placeholder: agrega tus contribuciones a la comunidad aquí.'],
 }
 
 export default es
