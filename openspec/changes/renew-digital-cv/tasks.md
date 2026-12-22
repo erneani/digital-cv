@@ -28,7 +28,7 @@
 
 ## 5. Review motion and release
 
-- [ ] 5.1 Before deploying, ask the owner which small interactions, if any, to animate. Record approval or a decision to skip; if adding motion, document tokens and verify its trigger, static alternative, and behavior under reduced motion.
+- [x] 5.1 Before deploying, ask the owner which small interactions, if any, to animate. Record approval or a decision to skip; if adding motion, document tokens and verify its trigger, static alternative, and behavior under reduced motion.
 - [ ] 5.2 Run the complete quality pipeline on the release candidate and verify the built artifact has only approved public content, including absence of the old phone number and unapproved Mercado Libre details. Smoke-test locale switching, both themes, direct routes and assets; record the candidate commit, artifact and agreed rollback procedure.
 - [ ] 5.3 With explicit release approval and authorized Pages/DNS access, agree the SemVer tag, verify domain ownership, set the Pages custom domain and DNS, deploy, and enforce HTTPS. Verify the tag points to the released commit and that HTTPS, HTTP upgrade, `/`, localized routes, `/dsgn`, and their assets work on `cv.ernani.wiki`.
 

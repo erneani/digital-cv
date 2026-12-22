@@ -6,7 +6,7 @@ This is a review checklist, not authorization to publish. Use the active OpenSpe
 
 1. Review and merge `chore/renewal-foundation` into `main` first. Confirm the Pages workflow on `main` has no push or pull-request trigger and that production publication requires a confirmed manual run from `main`.
 2. Review the renewal PR against the updated `main`; verify all PR checks pass. The rollback snapshot `legacy-pre-renewal` is for source history, not for redeployment: it predates the public-content removals.
-3. Complete the outstanding manual screen-reader pass in [accessibility.md](accessibility.md), confirm the optional motion decision, and record owner approval before releasing.
+3. Complete the outstanding manual screen-reader pass in [accessibility.md](accessibility.md) and record owner approval before releasing. The candidate adds no motion beyond reduced-motion-aware anchor scrolling.
 
 ## Build and publish an approved release
 
