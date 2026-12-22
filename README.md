@@ -19,4 +19,8 @@ npm run check
 
 `npm run check` runs formatting, import boundaries, lint, tests, TypeScript, and the production build. Use `npm run format` to fix formatting.
 
-Keep changes small and open PRs from short-lived branches into `main`. Use Conventional Commits and SemVer for releases. Deployment to GitHub Pages is a separately approved operation; ordinary development should not publish changes.
+Keep changes small and open PRs from short-lived branches into `main`. Use Conventional Commits and SemVer for releases.
+
+## Releases
+
+After explicit release approval, a maintainer with Actions write access can run **Deploy to GitHub Pages** manually from `main`, enabling `confirm_production`. PRs and pushes do not trigger deployment. The production workflow runs the full check suite before deploying; only the deployment job receives Pages and OIDC write permissions.
