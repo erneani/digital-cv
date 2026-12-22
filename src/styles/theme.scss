@@ -9,8 +9,9 @@
   --cv-control-rule: light-dark(#76636e, #a78f9f);
   --cv-accent: light-dark(#ad1d38, #ff91a5);
   --cv-control-fill: color-mix(in srgb, var(--cv-bg) 92%, var(--cv-accent));
-  --cv-font-body: system-ui, sans-serif;
-  --cv-font-display: Georgia, 'Times New Roman', serif;
+  --cv-font-body: 'Space Grotesk', system-ui, sans-serif;
+  --cv-font-display: var(--cv-font-body);
+  --cv-font-small: 'Inter', system-ui, sans-serif;
   --cv-leading-body: 1.6;
   --cv-leading-display: 1.08;
   --cv-size-hero: clamp(2.35rem, 7.3vw, 6rem);

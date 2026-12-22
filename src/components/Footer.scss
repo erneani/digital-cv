@@ -6,6 +6,7 @@
   margin-inline: auto;
   padding: var(--cv-space-lg) clamp(var(--cv-space-md), 5vw, var(--cv-space-xl));
   border-block-start: var(--cv-rule-width) solid var(--cv-rule);
+  font-family: var(--cv-font-small);
   font-size: var(--cv-text-sm);
 }
 

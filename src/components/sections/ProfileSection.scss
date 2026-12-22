@@ -1,12 +1,7 @@
-.cv-profile {
-  padding-inline-start: clamp(var(--cv-space-sm), 3vw, var(--cv-space-lg));
-  border-inline-start: var(--cv-mark-width) solid var(--cv-accent);
-}
-
 .cv-profile__name {
   margin: 0;
   font: 700 var(--cv-size-hero) / var(--cv-leading-display) var(--cv-font-display);
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
   overflow-wrap: anywhere;
 }
 
@@ -23,6 +18,7 @@
   gap: var(--cv-space-xs) var(--cv-space-md);
   overflow-wrap: anywhere;
   color: var(--cv-ink-muted);
+  font-family: var(--cv-font-small);
   font-size: var(--cv-text-sm);
   font-style: normal;
 }

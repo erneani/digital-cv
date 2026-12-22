@@ -16,10 +16,11 @@ export const tokenGroups = [
   {
     title: 'Typography',
     description:
-      'Use Georgia for the name and section titles, and the system sans stack for readable prose and controls.',
+      'Use Space Grotesk for headings and paragraphs. Use Inter for small text such as dates, controls, and contact details.',
     tokens: [
-      ['--cv-font-body', 'Body and controls'],
+      ['--cv-font-body', 'Body copy'],
       ['--cv-font-display', 'Name and section titles'],
+      ['--cv-font-small', 'Small text and controls'],
       ['--cv-size-hero', 'Responsive name'],
       ['--cv-size-heading', 'Responsive section heading'],
       ['--cv-size-role', 'Profile role and introduction'],
@@ -50,7 +51,7 @@ export const tokenGroups = [
       'The page is flat. Use rules to separate entries, and the accent mark to communicate the current section.',
     tokens: [
       ['--cv-rule-width', 'Decorative dividers'],
-      ['--cv-mark-width', 'Active section and profile rule'],
+      ['--cv-mark-width', 'Current-section marker'],
       ['--cv-elevation-flat', 'Flat surfaces and controls'],
     ],
   },
