@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  --cv-bg: #f8f7fa;
+  --cv-ink: #241f2a;
+  --cv-ink-muted: #544951;
+  --cv-rule: #c9bec6;
+  --cv-accent: #ad1d38;
+  --cv-font-body: 'Courier Prime', 'Courier New', monospace;
+  --cv-leading-body: 1.6;
+  --cv-space-xs: 0.25rem;
+  --cv-space-sm: 0.5rem;
+  --cv-space-md: 1rem;
+  --cv-space-lg: 1.5rem;
+  --cv-space-xl: 3rem;
+  --cv-measure: 68ch;
+  --cv-text-sm: 0.875rem;
+  --cv-focus-width: 2px;
+  --cv-focus-offset: 3px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --cv-bg: #201a24;
+  --cv-ink: #f8edf1;
+  --cv-ink-muted: #cbbdc5;
+  --cv-rule: #675762;
+  --cv-accent: #ff91a5;
+}

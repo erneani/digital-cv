@@ -1,0 +1,30 @@
+@use './theme';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--cv-font-body);
+  line-height: var(--cv-leading-body);
+  color: var(--cv-ink);
+  background-color: var(--cv-bg);
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--cv-accent);
+}
+
+:focus-visible {
+  outline: var(--cv-focus-width) solid var(--cv-accent);
+  outline-offset: var(--cv-focus-offset);
+}

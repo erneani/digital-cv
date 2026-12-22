@@ -1,0 +1,17 @@
+.cv-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--cv-space-md);
+  padding: var(--cv-space-sm) var(--cv-space-lg);
+  color: var(--cv-ink-muted);
+  font-size: var(--cv-text-sm);
+}
+
+.cv-header__control {
+  padding: var(--cv-space-xs) var(--cv-space-sm);
+  border: 1px solid var(--cv-rule);
+  background: var(--cv-bg);
+  cursor: pointer;
+}

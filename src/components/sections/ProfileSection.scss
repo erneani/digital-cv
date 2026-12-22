@@ -1,0 +1,22 @@
+.cv-profile__name {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.cv-profile__role {
+  margin: var(--cv-space-xs) 0;
+}
+
+.cv-profile__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cv-space-xs) var(--cv-space-md);
+  overflow-wrap: anywhere;
+  color: var(--cv-ink-muted);
+  font-size: var(--cv-text-sm);
+  font-style: normal;
+}
+
+.cv-profile__intro {
+  margin-block: var(--cv-space-md) 0;
+}

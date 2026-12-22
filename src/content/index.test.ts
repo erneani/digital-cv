@@ -1,29 +1,38 @@
 import { describe, it, expect } from 'vitest'
 import { getContent } from './index'
 
+const locales = ['en', 'pt-br', 'es'] as const
+const english = getContent('en')
+
 describe('getContent', () => {
-  it('returns English content for "en"', () => {
-    const data = getContent('en')
-    expect(data.name).toBe('Vinícius Ernani')
-    expect(data.experience.length).toBeGreaterThan(0)
-    expect(data.contact.email).toBe('viniciusernanicarvalho@gmail.com')
+  it.each(locales)('shares the same approved facts and contact links in %s', (locale) => {
+    const data = getContent(locale)
+    expect(data.name).toBe(english.name)
+    expect(data.contact).toEqual({
+      email: 'viniciusernanicarvalho@gmail.com',
+      github: 'https://github.com/erneani',
+      linkedin: 'https://www.linkedin.com/in/vinicius-ernani/',
+      location: locale === 'en' ? 'Natal, Brazil' : 'Natal, Brasil',
+    })
+    expect(data.experience.map(({ id, technologies }) => ({ id, technologies }))).toEqual(
+      english.experience.map(({ id, technologies }) => ({ id, technologies })),
+    )
+    expect(data.experience.map(({ competencies }) => competencies.length)).toEqual([2, 3, 3])
+    expect(data.education.map(({ institution, period }) => ({ institution, period }))).toEqual(
+      english.education.map(({ institution, period }) => ({ institution, period })),
+    )
+    expect(Object.keys(data).sort()).toEqual([
+      'about',
+      'contact',
+      'education',
+      'experience',
+      'name',
+      'title',
+    ])
   })
 
-  it('returns Portuguese content for "pt-br"', () => {
-    const data = getContent('pt-br')
-    expect(data.name).toBe('Vinícius Ernani')
-    expect(data.languages[0].proficiency).toBe('nativo')
-  })
-
-  it('returns Spanish content for "es"', () => {
-    const data = getContent('es')
-    expect(data.name).toBe('Vinícius Ernani')
-    expect(data.languages[0].proficiency).toBe('nativo')
-  })
-
-  it('falls back to English for unknown locale', () => {
+  it('falls back to English for an unknown locale', () => {
     // @ts-expect-error testing runtime fallback
-    const data = getContent('fr')
-    expect(data.contact.email).toBe('viniciusernanicarvalho@gmail.com')
+    expect(getContent('fr')).toBe(english)
   })
 })

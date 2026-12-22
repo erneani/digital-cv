@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import './index.css'
-import './styles/print.css'
+import './styles/main.scss'
 import './i18n'
 import App from './App.tsx'
 

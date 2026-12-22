@@ -1,0 +1,16 @@
+.cv-education {
+  padding: 0;
+  list-style: none;
+}
+
+.cv-education__entry + .cv-education__entry {
+  margin-block-start: var(--cv-space-md);
+}
+
+.cv-education__institution {
+  font-weight: 700;
+}
+
+.cv-education__period {
+  color: var(--cv-ink-muted);
+}

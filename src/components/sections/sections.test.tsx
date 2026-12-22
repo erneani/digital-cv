@@ -1,56 +1,43 @@
-import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
-import ProfileSection from './ProfileSection'
-import ExperienceSection from './ExperienceSection'
-import EducationSection from './EducationSection'
-import LanguagesSection from './LanguagesSection'
-import InterestsSection from './InterestsSection'
-import CommunitySection from './CommunitySection'
-import en from '../../content/en'
+import { describe, it, expect, vi } from 'vitest'
+import { render, screen, within } from '@testing-library/react'
+import { getContent } from '../../content'
+import i18n from '../../i18n'
+import CV from '../CV'
+import Header from '../Header'
 
-describe('ProfileSection', () => {
-  it('renders name as h1 and contact email', () => {
-    render(<ProfileSection name={en.name} title={en.title} contact={en.contact} about={en.about} />)
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Vinícius Ernani')
-    expect(screen.getByText('Senior Software Engineer')).toBeInTheDocument()
-    expect(screen.getByText(en.contact.email)).toBeInTheDocument()
-  })
-})
+const locales = ['en', 'pt-br', 'es'] as const
 
-describe('ExperienceSection', () => {
-  it('renders all company names', () => {
-    render(<ExperienceSection entries={en.experience} />)
-    expect(screen.getByText('Mercado Libre')).toBeInTheDocument()
-    expect(screen.getByText('Thoughtworks')).toBeInTheDocument()
-    expect(screen.getByText('Globo.com')).toBeInTheDocument()
-  })
-})
+describe('public CV', () => {
+  it.each(locales)('renders only the approved sections and links in %s', async (locale) => {
+    await i18n.changeLanguage(locale)
+    const data = getContent(locale)
+    render(
+      <>
+        <Header theme="light" locale={locale} onThemeToggle={vi.fn()} onLocaleChange={vi.fn()} />
+        <CV data={data} />
+      </>,
+    )
 
-describe('EducationSection', () => {
-  it('renders at least one institution', () => {
-    render(<EducationSection entries={en.education} />)
-    expect(screen.getByText(/UFRN/)).toBeInTheDocument()
-  })
-})
-
-describe('LanguagesSection', () => {
-  it('renders language and proficiency', () => {
-    render(<LanguagesSection entries={en.languages} />)
-    expect(screen.getByText(/Portuguese/)).toBeInTheDocument()
-    expect(screen.getByText(/native/)).toBeInTheDocument()
-  })
-})
-
-describe('InterestsSection', () => {
-  it('renders at least one interest', () => {
-    render(<InterestsSection items={en.interests} />)
-    expect(screen.getByText(/Code quality/)).toBeInTheDocument()
-  })
-})
-
-describe('CommunitySection', () => {
-  it('renders list items', () => {
-    render(<CommunitySection items={en.community} />)
-    expect(screen.getAllByRole('listitem').length).toBeGreaterThan(0)
+    const main = within(screen.getByRole('main'))
+    expect(
+      main.getAllByRole('region').map((section) => section.getAttribute('aria-labelledby')),
+    ).toEqual([
+      main.getByRole('heading', { level: 1 }).id,
+      ...main.getAllByRole('heading', { level: 2 }).map((heading) => heading.id),
+    ])
+    expect(
+      main.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual([i18n.t('sections.experience'), i18n.t('sections.education')])
+    expect(main.getByText(data.title)).toBeInTheDocument()
+    expect(main.getByRole('link', { name: data.contact.email })).toHaveAttribute(
+      'href',
+      `mailto:${data.contact.email}`,
+    )
+    expect(main.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', data.contact.github)
+    expect(main.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute(
+      'href',
+      data.contact.linkedin,
+    )
+    expect(screen.getAllByRole('button')).toHaveLength(1)
   })
 })

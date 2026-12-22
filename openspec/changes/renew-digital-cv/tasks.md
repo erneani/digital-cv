@@ -9,8 +9,9 @@
 
 ## 2. Implement the approved editorial baseline
 
-- [ ] 2.1 Replace the legacy locale content with the approved profile, contact, experience, and education in [design.md](design.md). Normalize public contact URLs. Add unit checks for matching structured facts across locales, the correct LinkedIn and email links, and omission of disallowed fields without copying the phone number into fixtures.
-- [ ] 2.2 Render only Profile & Contact, Experience, and Education, in that order, and remove the app-provided print/PDF control, unused integration, and unused strings. Add rendered tests across locales for the order, approved links, and absence of omitted sections and print controls.
+- [x] 2.1 Replace the legacy locale content with the approved profile, contact, experience, and education in [design.md](design.md). Normalize public contact URLs. Add unit checks for matching structured facts across locales, the correct LinkedIn and email links, and omission of disallowed fields without copying the phone number into fixtures.
+- [x] 2.2 Render only Profile & Contact, Experience, and Education, in that order, and remove the app-provided print/PDF control, unused integration, and unused strings. Add rendered tests across locales for the order, approved links, and absence of omitted sections and print controls.
+- [x] 2.3 Replace Tailwind with BEM styles: `src/styles/main.scss` for document defaults, `src/styles/theme.scss` for theme tokens, and component-owned `.scss` files. Verify the build compiles the styles and no Tailwind dependencies, directives, or utility classes remain.
 
 ## 3. Build crawlable localized pages
 
@@ -20,7 +21,7 @@
 ## 4. Build the reading experience and `/dsgn`
 
 - [ ] 4.1 Use the frontend-design skill to refine the red engineering-notebook design against the approved copy. Verify light/dark contrast pairs and review wide/narrow previews with the owner before finalizing typography and palette. Document the accepted tokens and any changes to the draft direction.
-- [ ] 4.2 Implement the single-column reading layout, desktop sidebar, mobile “On this page” disclosure, stable anchors, skip link, active-section marker, and GitHub-linked footer. Verify keyboard focus, reflow at 320 CSS pixels, direct anchor entry, and reduced-motion scrolling with browser checks.
+- [ ] 4.2 Implement the single-column reading layout using component-owned BEM styles, desktop sidebar, mobile “On this page” disclosure, stable anchors, skip link, active-section marker, and GitHub-linked footer. Verify keyboard focus, reflow at 320 CSS pixels, direct anchor entry, and reduced-motion scrolling with browser checks.
 - [ ] 4.3 Implement real locale links and system/light/dark controls. Test localized labels and document language, explicit URL precedence, theme persistence and reset, system theme changes, and readable fallback when storage is unavailable.
 - [ ] 4.4 Publish the one-page `/dsgn` reference from the shared tokens and production examples. Check direct opening and refresh, live values and examples in both themes, accessible example controls, and complete coverage of the token groups in the spec.
 - [ ] 4.5 Review the CV and `/dsgn` against the web-design guidelines and WCAG 2.2 AA. Record automated results plus manual keyboard, screen-reader, contrast, zoom/reflow, focus, and reduced-motion results; fix findings and rerun affected checks.

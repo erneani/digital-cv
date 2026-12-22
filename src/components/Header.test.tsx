@@ -4,77 +4,21 @@ import userEvent from '@testing-library/user-event'
 import '../i18n'
 import Header from './Header'
 
+const defaults = { onThemeToggle: vi.fn(), locale: 'en', onLocaleChange: vi.fn() } as const
+
 describe('Header', () => {
-  it('renders language selector with three options', () => {
-    render(
-      <Header
-        theme="light"
-        onThemeToggle={vi.fn()}
-        locale="en"
-        onLocaleChange={vi.fn()}
-        onPrint={vi.fn()}
-      />,
-    )
+  it('renders three language options', () => {
+    render(<Header {...defaults} theme="light" />)
     expect(screen.getByRole('combobox', { name: /language/i })).toBeInTheDocument()
-    expect(screen.getAllByRole('option').length).toBe(3)
+    expect(screen.getAllByRole('option')).toHaveLength(3)
   })
 
-  it('renders theme toggle with aria-pressed=true when dark', () => {
-    render(
-      <Header
-        theme="dark"
-        onThemeToggle={vi.fn()}
-        locale="en"
-        onLocaleChange={vi.fn()}
-        onPrint={vi.fn()}
-      />,
-    )
-    expect(screen.getByRole('button', { name: /light mode/i })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
-  })
-
-  it('renders download button', () => {
-    render(
-      <Header
-        theme="light"
-        onThemeToggle={vi.fn()}
-        locale="en"
-        onLocaleChange={vi.fn()}
-        onPrint={vi.fn()}
-      />,
-    )
-    expect(screen.getByRole('button', { name: /download/i })).toBeInTheDocument()
-  })
-
-  it('calls onPrint when download button is clicked', async () => {
-    const onPrint = vi.fn()
-    render(
-      <Header
-        theme="light"
-        onThemeToggle={vi.fn()}
-        locale="en"
-        onLocaleChange={vi.fn()}
-        onPrint={onPrint}
-      />,
-    )
-    await userEvent.click(screen.getByRole('button', { name: /download/i }))
-    expect(onPrint).toHaveBeenCalledOnce()
-  })
-
-  it('calls onThemeToggle when theme button is clicked', async () => {
+  it('reflects the theme and calls the toggle', async () => {
     const onThemeToggle = vi.fn()
-    render(
-      <Header
-        theme="light"
-        onThemeToggle={onThemeToggle}
-        locale="en"
-        onLocaleChange={vi.fn()}
-        onPrint={vi.fn()}
-      />,
-    )
-    await userEvent.click(screen.getByRole('button', { name: /dark mode/i }))
+    render(<Header {...defaults} theme="dark" onThemeToggle={onThemeToggle} />)
+    const toggle = screen.getByRole('button', { name: /light mode/i })
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(toggle)
     expect(onThemeToggle).toHaveBeenCalledOnce()
   })
 })

@@ -1,0 +1,34 @@
+.cv-experience__entry + .cv-experience__entry {
+  margin-block-start: var(--cv-space-lg);
+}
+
+.cv-experience__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--cv-space-xs) var(--cv-space-lg);
+}
+
+.cv-experience__company {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.cv-experience__period,
+.cv-experience__role,
+.cv-experience__stack {
+  display: block;
+  margin: 0;
+  color: var(--cv-ink-muted);
+  font-size: var(--cv-text-sm);
+}
+
+.cv-experience__accomplishments {
+  margin-block: var(--cv-space-sm);
+  padding-inline-start: var(--cv-space-lg);
+}
+
+.cv-experience__accomplishment + .cv-experience__accomplishment {
+  margin-block-start: var(--cv-space-xs);
+}

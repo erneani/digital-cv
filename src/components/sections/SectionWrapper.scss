@@ -1,0 +1,12 @@
+.cv-section {
+  margin-block-start: var(--cv-space-xl);
+}
+
+.cv-section__title {
+  margin-block: 0 var(--cv-space-md);
+  padding-block: var(--cv-space-xs);
+  border-block: 1px solid var(--cv-rule);
+  font-size: var(--cv-text-sm);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
