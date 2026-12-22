@@ -8,6 +8,7 @@
   --cv-rule: light-dark(#c9bec6, #675762);
   --cv-control-rule: light-dark(#76636e, #a78f9f);
   --cv-accent: light-dark(#ad1d38, #ff91a5);
+  --cv-control-fill: color-mix(in srgb, var(--cv-bg) 92%, var(--cv-accent));
   --cv-font-body: system-ui, sans-serif;
   --cv-font-display: Georgia, 'Times New Roman', serif;
   --cv-leading-body: 1.6;
@@ -27,6 +28,8 @@
   --cv-sidebar-width: 16rem;
   --cv-sidebar-breakpoint: #{breakpoints.$sidebar};
   --cv-control-hit: 2.75rem;
+  --cv-icon-size: 1.125rem;
+  --cv-radius-round: 50%;
   --cv-rule-width: 1px;
   --cv-mark-width: 3px;
   --cv-focus-width: 2px;

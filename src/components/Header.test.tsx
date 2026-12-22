@@ -6,27 +6,38 @@ import Header from './Header'
 const defaults = { onThemeChange: vi.fn(), locale: 'en', theme: 'system' } as const
 
 describe('Header', () => {
-  it('renders a real link to every language and marks the current language', () => {
-    render(<Header {...defaults} />)
-    const languageNav = within(screen.getByRole('navigation', { name: 'Language' }))
-    expect(languageNav.getByRole('link', { name: 'English' })).toHaveAttribute(
-      'aria-current',
+  it('renders a native locale selector and only the current section', () => {
+    const { container } = render(<Header {...defaults} />)
+    const selector = screen.getByRole('combobox', { name: 'Language' })
+    expect(selector).toHaveValue('en')
+    expect(
+      within(selector)
+        .getAllByRole('option')
+        .map((option) => option.getAttribute('value')),
+    ).toEqual(['en', 'pt-br', 'es'])
+    expect(container.querySelector('.language-selector__icon')).toHaveAttribute(
+      'aria-hidden',
       'true',
     )
-    expect(languageNav.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
-      '/en/',
-      '/pt-br/',
-      '/es/',
-    ])
+    expect(screen.getByText('Profile & contact')).toBeVisible()
+    expect(screen.queryByText('Experience')).not.toBeInTheDocument()
+    expect(screen.queryByText('Education')).not.toBeInTheDocument()
   })
 
-  it('can select an explicit theme in a localized control', async () => {
+  it('announces the current and next theme and cycles in a localized control', async () => {
     const onThemeChange = vi.fn()
-    render(<Header {...defaults} locale="pt-br" onThemeChange={onThemeChange} />)
-    const control = screen.getByRole('combobox', { name: 'Tema' })
-    expect(control).toHaveValue('system')
-    expect(screen.getByRole('option', { name: 'Sistema' })).toBeInTheDocument()
-    await userEvent.selectOptions(control, 'dark')
-    expect(onThemeChange).toHaveBeenCalledWith('dark')
+    const { rerender } = render(
+      <Header {...defaults} locale="pt-br" onThemeChange={onThemeChange} />,
+    )
+    await userEvent.click(screen.getByRole('button', { name: /Tema: Sistema\. Mudar para: Claro/ }))
+    expect(onThemeChange).toHaveBeenLastCalledWith('light')
+    rerender(<Header {...defaults} locale="pt-br" theme="light" onThemeChange={onThemeChange} />)
+    await userEvent.click(screen.getByRole('button', { name: /Tema: Claro\. Mudar para: Escuro/ }))
+    expect(onThemeChange).toHaveBeenLastCalledWith('dark')
+    rerender(<Header {...defaults} locale="pt-br" theme="dark" onThemeChange={onThemeChange} />)
+    await userEvent.click(
+      screen.getByRole('button', { name: /Tema: Escuro\. Mudar para: Sistema/ }),
+    )
+    expect(onThemeChange).toHaveBeenLastCalledWith('system')
   })
 })

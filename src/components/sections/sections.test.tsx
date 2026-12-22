@@ -38,6 +38,7 @@ describe('public CV', () => {
       'href',
       data.contact.linkedin,
     )
-    expect(screen.queryAllByRole('button')).toHaveLength(0)
+    expect(screen.getAllByRole('button')).toHaveLength(1)
+    expect(screen.queryByRole('button', { name: /print|pdf/i })).not.toBeInTheDocument()
   })
 })

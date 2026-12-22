@@ -10,6 +10,7 @@ export const tokenGroups = [
       ['--cv-rule', 'Decorative dividers', 'rule'],
       ['--cv-control-rule', 'Interactive control edges', 'control'],
       ['--cv-accent', 'Links, active marks and focus', 'accent'],
+      ['--cv-control-fill', 'Tinted background for the round theme button', 'control-fill'],
     ],
   },
   {
@@ -30,7 +31,7 @@ export const tokenGroups = [
   {
     title: 'Spacing and layout',
     description:
-      'Keep the CV in one reading column. Below the sidebar breakpoint, expose section navigation as a disclosure.',
+      'Keep the CV in one reading column. Below the sidebar breakpoint, present the current section horizontally in the compact top bar.',
     tokens: [
       ['--cv-space-xs', 'Tight gaps'],
       ['--cv-space-sm', 'Related labels and values'],
@@ -60,6 +61,8 @@ export const tokenGroups = [
       'Keep a visible focus ring and underline links. The current section also uses a border and weight, not just a different color.',
     tokens: [
       ['--cv-control-hit', 'Minimum control height'],
+      ['--cv-icon-size', 'Control icon size'],
+      ['--cv-radius-round', 'Circular theme button'],
       ['--cv-focus-width', 'Keyboard focus outline'],
       ['--cv-focus-offset', 'Space outside the focused control'],
     ],

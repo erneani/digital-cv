@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export const themeChoices = ['system', 'light', 'dark'] as const
-export type ThemeChoice = (typeof themeChoices)[number]
+export type ThemeChoice = 'system' | 'light' | 'dark'
 const storageKey = 'cv-theme'
 
 function applyTheme(choice: ThemeChoice) {

@@ -49,7 +49,7 @@ Inventory `src/content/{en,pt-br,es}.ts` and the UI strings on the recorded `mai
 | Omit spoken-language proficiency | Remove the legacy Languages section in all locales. Keep the site language selector for Brazilian Portuguese, English, and Spanish. |
 | Omit interests | Remove the legacy Interests section and its navigation item in all locales. |
 | Omit community and projects | Remove the legacy Community placeholder. No Community or Projects section is planned for this release. |
-| Approved section order | Profile & Contact → Experience → Education. Use that order for the reading column and section navigation in all locales. |
+| Approved section order | Profile & Contact → Experience → Education. Use that order for the reading column and its current-section status in all locales. |
 
 Use full HTTPS URLs as link targets, not a mix of URL fragments and full URLs; `ProfileSection.tsx` currently prefixes LinkedIn with `https://`, which would break the supplied URL verbatim. Use a descriptive link name and `mailto:` for email. Remove the current print action, its unused `react-to-print` integration, and related UI strings. The browser’s own Print command is unaffected; a dedicated print layout is not a release requirement.
 
@@ -70,17 +70,17 @@ Accepted palette: light paper `#F8F7FA`, light ink `#241F2A`, crimson accent `#A
 ```text
 Wide                                  Narrow
 +--------------+-----------------+    +-----------------------+
-| Theme / lang | Name and role   |    | Theme / lang / Index  |
+| Theme / lang | Name and role   |    | Theme / lang / Section|
 |              | Profile         |    +-----------------------+
-| Section list | Experience      |    | Name, role, profile   |
-| > Current    | Education       |    | Experience, etc.      |
+| Current (90) | Experience      |    | Name, role, profile   |
+|              | Education       |    | Experience, etc.      |
 |              | ...             |    | Footer                |
 +--------------+-----------------+    +-----------------------+
                | Footer          |
                +-----------------+
 ```
 
-On narrow screens, use a compact top bar with visible language and theme controls and an expandable, localized “On this page” index; prefer a native disclosure when it fits the interaction. Use meaningful section IDs shared across locales, native anchors and a skip link. Enhance current-section tracking progressively; scrolling alone must not move focus or clutter history. The controls stay usable with a keyboard, text zoom, and either color scheme. Use CSS for the system default and account for explicit preference before paint; persistence failure must not block reading. WCAG **2.2 AA** is the release requirement for both the CV and `/dsgn`, with manual keyboard, reflow, focus, screen-reader, both-theme contrast, and reduced-motion checks plus automation. The owner reviewed the wide and narrow design direction before layout implementation. Only approved motion beyond anchor scrolling is in scope; discuss purpose, trigger, and the static alternative before launch. Do not hide CV content pending an animation.
+Use a native language select with the Lucide Languages glyph. Selecting a locale navigates to its static page and preserves the current fragment; a no-script fallback offers direct locale links. The circular theme button uses Monitor, Sun, or Moon and cycles System → Light → Dark → System; accessible naming gives the current mode and next action. The rail displays just the localized current section, rotated 90 degrees using vertical writing mode and aligned to the rail. On narrow screens the controls and current-section text stay horizontal. Do not render an “On this page” title, section list, or mobile disclosure. Use meaningful section IDs shared across locales, native anchors and a skip link. Enhance current-section tracking progressively; scrolling alone must not move focus or clutter history. The controls stay usable with a keyboard, text zoom, and either color scheme. Use CSS for the system default and account for explicit preference before paint; persistence failure must not block reading. WCAG **2.2 AA** is the release requirement for both the CV and `/dsgn`, with manual keyboard, reflow, focus, screen-reader, both-theme contrast, and reduced-motion checks plus automation. The owner reviewed the wide and narrow design direction before layout implementation. Only approved motion beyond anchor scrolling is in scope; discuss purpose, trigger, and the static alternative before launch. Do not hide CV content pending an animation.
 
 ### 4. Keep module boundaries and checks small
 

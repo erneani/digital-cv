@@ -5,8 +5,9 @@
     "system": "Sistema",
     "light": "Claro",
     "dark": "Escuro",
-    "index": "Nesta página",
-    "skip": "Ir para o currículo"
+    "skip": "Ir para o currículo",
+    "current_section": "Seção atual",
+    "next_theme": "Mudar para"
   },
   "sections": {
     "profile": "Perfil e contato",

@@ -5,8 +5,9 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark",
-    "index": "On this page",
-    "skip": "Skip to CV"
+    "skip": "Skip to CV",
+    "current_section": "Current section",
+    "next_theme": "Switch to"
   },
   "sections": {
     "profile": "Profile & contact",

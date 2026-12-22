@@ -7,12 +7,12 @@ Let recruiters skim and navigate a single-column CV comfortably on different dev
 ## ADDED Requirements
 
 ### Requirement: Responsive single-column CV
-The CV SHALL display approved sections vertically in one reading column. On wide screens, a sidebar SHALL contain the language and theme selectors and section navigation with the current section identified in the middle area. On narrow screens, a compact top bar SHALL expose language and theme controls and an expandable section index without compressing the reading column.
+The CV SHALL display approved sections vertically in one reading column. A wide-screen sidebar SHALL show the language selector, theme button, and one 90-degree current-section label centered along the vertical rail. On narrow screens, the controls and current section SHALL appear horizontally in a compact top bar. Neither layout SHALL list all sections.
 
 #### Scenario: Visitor uses a narrow viewport
 - **WHEN** the viewport narrows to 320 CSS pixels
 - **THEN** the CV reflows without horizontal page scrolling and the language and theme controls remain visible.
-- **AND** a localized “On this page” control opens the section index with the current section identifiable.
+- **AND** the bar shows only the localized current section and contains no section disclosure.
 
 ### Requirement: Web CV without a print or export action
 The renewed CV SHALL NOT offer an app-provided print or PDF export control. Visitors can still use their browser’s own Print command.
@@ -21,26 +21,26 @@ The renewed CV SHALL NOT offer an app-provided print or PDF export control. Visi
 - **WHEN** a recruiter opens the CV in any supported language or viewport
 - **THEN** the site shows no print or PDF export action.
 
-### Requirement: Understandable section navigation
+### Requirement: Stable section anchors and current section status
 The CV SHALL provide stable section anchors and indicate the current section without relying on color alone. Activating an anchor SHALL support smooth scrolling except when reduced motion is requested. The destination SHALL remain visible and keyboard navigable.
 
 #### Scenario: Visitor follows a section link
 - **WHEN** a visitor activates a section link or opens a valid section URL
-- **THEN** the requested section is visible, the matching navigation item is identifiable, and further keyboard navigation can continue from the section.
+- **THEN** the requested section is visible, the current-section label reflects it, and further keyboard navigation can continue from the section.
 
 #### Scenario: Visitor prefers reduced motion
 - **WHEN** a visitor requests reduced motion and activates a section link
 - **THEN** navigation reaches the same section without animated scrolling or other nonessential motion.
 
 ### Requirement: Language selection
-Visitors SHALL be able to choose Brazilian Portuguese, English, or Spanish. The selected language SHALL apply to the visible CV, controls, and document language. A direct link to a localized CV SHALL honor the URL language rather than override it with a saved preference.
+A native select with a decorative Lucide Languages icon SHALL let visitors choose Brazilian Portuguese, English, or Spanish. The selected language SHALL apply to the visible CV, controls, and document language. A direct link to a localized CV SHALL honor the URL language rather than override it with a saved preference.
 
 #### Scenario: Visitor selects Spanish from a localized CV
 - **WHEN** the visitor selects Spanish
 - **THEN** the CV, controls, and document language are Spanish and the resulting URL can be shared to open that language directly.
 
 ### Requirement: Theme selection
-The CV and design reference SHALL follow the system color preference by default. Visitors SHALL be able to choose light or dark, have their choice persist across visits where storage is available, and return to following the system preference.
+The CV and design reference SHALL follow the system color preference by default. A round icon button SHALL cycle through System, Light, and Dark. Its accessible name SHALL identify the current mode and next action. Explicit choices SHALL persist across visits where storage is available.
 
 #### Scenario: Visitor returns to system theme
 - **WHEN** a visitor selects the system option and their OS preference changes

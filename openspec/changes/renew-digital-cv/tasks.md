@@ -21,8 +21,8 @@
 ## 4. Build the reading experience and `/dsgn`
 
 - [x] 4.1 Use the frontend-design skill to refine the red engineering-notebook design against the approved copy. Verify light/dark contrast pairs and review wide/narrow previews with the owner before finalizing typography and palette. Document the accepted tokens and any changes to the draft direction.
-- [x] 4.2 Implement the single-column reading layout using component-owned BEM styles, desktop sidebar, mobile “On this page” disclosure, stable anchors, skip link, active-section marker, and GitHub-linked footer. Verify keyboard focus, reflow at 320 CSS pixels, direct anchor entry, and reduced-motion scrolling with browser checks.
-- [x] 4.3 Implement real locale links and system/light/dark controls. Test localized labels and document language, explicit URL precedence, theme persistence and reset, system theme changes, and readable fallback when storage is unavailable.
+- [x] 4.2 Implement the single-column reading layout using component-owned BEM styles, desktop sidebar with a rotated current-section label, a mobile top bar with only the horizontal current-section label, stable anchors, skip link, and GitHub-linked footer. Verify keyboard focus, reflow at 320 CSS pixels, direct anchor entry, and reduced-motion scrolling with browser checks.
+- [x] 4.3 Implement the native Lucide language selector and circular System/Light/Dark button. Test localized labels and document language, explicit URL precedence, theme persistence and reset, system theme changes, and readable fallback when storage is unavailable.
 - [x] 4.4 Publish the one-page `/dsgn` reference from the shared tokens and production examples. Check direct opening and refresh, live values and examples in both themes, accessible example controls, and complete coverage of the token groups in the spec.
 - [ ] 4.5 Review the CV and `/dsgn` against the web-design guidelines and WCAG 2.2 AA. Record automated results plus manual keyboard, screen-reader, contrast, zoom/reflow, focus, and reduced-motion results; fix findings and rerun affected checks.
 
