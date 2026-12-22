@@ -1,12 +1,15 @@
 {
   "header": {
     "language": "Language",
-    "theme_light": "Light",
-    "theme_dark": "Dark",
-    "switch_light": "Switch to light mode",
-    "switch_dark": "Switch to dark mode"
+    "theme": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark",
+    "index": "On this page",
+    "skip": "Skip to CV"
   },
   "sections": {
+    "profile": "Profile & contact",
     "experience": "Experience",
     "education": "Education",
     "technologies": "Technologies"

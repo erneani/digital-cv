@@ -10,7 +10,7 @@ interface ProfileSectionProps {
 
 export default function ProfileSection({ name, title, contact, about }: ProfileSectionProps) {
   return (
-    <section className="cv-profile" aria-labelledby="cv-name">
+    <section className="cv-profile" id="profile" tabIndex={-1} aria-labelledby="cv-name">
       <h1 className="cv-profile__name" id="cv-name">
         {name}
       </h1>

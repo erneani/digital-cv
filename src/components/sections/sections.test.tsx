@@ -13,7 +13,7 @@ describe('public CV', () => {
     const { sections } = labelsFor(locale)
     render(
       <>
-        <Header theme="light" locale={locale} onThemeToggle={vi.fn()} />
+        <Header theme="system" locale={locale} onThemeChange={vi.fn()} />
         <CV data={data} locale={locale} />
       </>,
     )
@@ -38,6 +38,6 @@ describe('public CV', () => {
       'href',
       data.contact.linkedin,
     )
-    expect(screen.getAllByRole('button')).toHaveLength(1)
+    expect(screen.queryAllByRole('button')).toHaveLength(0)
   })
 })

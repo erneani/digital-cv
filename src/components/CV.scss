@@ -1,5 +1,6 @@
 .cv {
-  max-inline-size: calc(var(--cv-measure) + 2 * var(--cv-space-lg));
+  max-inline-size: calc(var(--cv-measure) + 2 * var(--cv-space-xl));
   margin-inline: auto;
-  padding: var(--cv-space-xl) var(--cv-space-lg);
+  padding: clamp(var(--cv-space-lg), 5vw, var(--cv-space-xxl))
+    clamp(var(--cv-space-md), 5vw, var(--cv-space-xl)) var(--cv-space-xl);
 }

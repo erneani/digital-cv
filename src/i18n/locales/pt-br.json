@@ -1,12 +1,15 @@
 {
   "header": {
     "language": "Idioma",
-    "theme_light": "Claro",
-    "theme_dark": "Escuro",
-    "switch_light": "Mudar para o modo claro",
-    "switch_dark": "Mudar para o modo escuro"
+    "theme": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Escuro",
+    "index": "Nesta página",
+    "skip": "Ir para o currículo"
   },
   "sections": {
+    "profile": "Perfil e contato",
     "experience": "Experiência",
     "education": "Educação",
     "technologies": "Tecnologias"

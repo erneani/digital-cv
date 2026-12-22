@@ -66,4 +66,22 @@ assert.deepEqual(
   [...sitemap.querySelectorAll('loc')].map((node) => node.textContent),
   locales.map(({ path }) => toUrl(path)),
 )
-console.log('Verified initial HTML, locale metadata, sitemap, and assets for all four CV routes.')
+const reference = new JSDOM(await readFile(join('dist', 'dsgn', 'index.html'), 'utf8')).window
+  .document
+assert.equal(reference.querySelector('main h1')?.textContent, 'Design system')
+assert.deepEqual(
+  [...reference.querySelectorAll('main h2')].map((node) => node.textContent),
+  [
+    'Color',
+    'Typography',
+    'Spacing and layout',
+    'Borders and elevation',
+    'Focus and interaction',
+    'Motion',
+  ],
+)
+assert.equal(
+  reference.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+  toUrl('/dsgn/'),
+)
+console.log('Verified initial HTML, locale metadata, sitemap, CV assets, and the design reference.')

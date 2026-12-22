@@ -1,19 +1,20 @@
 import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
-import App from './App'
+import Site from './Site'
 import { getContent } from './content'
-import type { Locale } from './types/cv'
+import { isDesignPath, localeForPath } from './routing'
 
-export { defaultLocale, localeRoutes, locales, productionOrigin } from './routing'
+export { defaultLocale, designPath, localeRoutes, locales, productionOrigin } from './routing'
 
-export function renderCV(locale: Locale) {
-  const { name, title, about } = getContent(locale)
+export function renderPage(pathname: string) {
+  const { name, title, about } = getContent(localeForPath(pathname))
+  const design = isDesignPath(pathname)
   return {
-    title: `${name} — ${title}`,
-    description: about,
+    title: `${name} — ${design ? 'Design system' : title}`,
+    description: design ? 'Live design tokens and guidance for the digital CV.' : about,
     markup: renderToString(
       <StrictMode>
-        <App locale={locale} />
+        <Site pathname={pathname} />
       </StrictMode>,
     ),
   }

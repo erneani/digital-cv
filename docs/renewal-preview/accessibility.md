@@ -1,0 +1,16 @@
+# Renewal accessibility review
+
+## Verified on the local production build
+
+- Chromium loaded each locale and the design reference directly. `/dsgn` redirects to its static directory index without hydration errors.
+- Keyboard navigation reached the skip link and moved focus to the CV. Section links moved focus to visible destinations; the sidebar updated its current-section marker.
+- All three locales reflowed at 320 CSS pixels with the mobile disclosure open. The English CV and `/dsgn` also reflowed at 200% root text size in an 800 CSS-pixel viewport.
+- Explicit themes persisted across reloads. Resetting to System restored OS preference changes; the `/dsgn` color values updated to match. Reduced motion disabled smooth scrolling.
+- Accent-on-paper contrast was 6.54:1 (light) and 7.97:1 (dark). Muted text measured 8.03:1 and 9.42:1, and control outlines measured 5.21:1 and 5.73:1.
+- Axe reported no violations in its WCAG-tagged automated rules for the three locales and `/dsgn`, in both light and dark.
+- Chromium's accessibility tree exposed the main landmark, page heading, and labeled theme control. This is not a manual screen-reader pass.
+- `npm audit --omit=dev` reported no runtime dependency advisories at the time of this check. Development-tooling advisories from the full audit are not covered by that finding.
+
+## Still required before release
+
+Run a manual screen-reader pass on the CV and `/dsgn`: check heading and landmark navigation, language changes and the locale labels, the expandable section list and current-section announcement, and the theme control and token values. No screen reader was available in the development environment. Do not treat the automated results as a claim of WCAG 2.2 AA conformance.

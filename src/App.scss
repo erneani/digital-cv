@@ -1,0 +1,32 @@
+@use './styles/breakpoints';
+
+.cv-shell {
+  max-inline-size: var(--cv-shell-max);
+  margin-inline: auto;
+}
+
+.cv-shell__reading {
+  min-inline-size: 0;
+}
+
+.cv-shell__skip {
+  position: fixed;
+  z-index: 1;
+  inset-block-start: var(--cv-space-md);
+  inset-inline-start: var(--cv-space-md);
+  padding: var(--cv-space-sm) var(--cv-space-md);
+  background: var(--cv-bg);
+  transform: translateY(calc(-100% - 2 * var(--cv-space-md)));
+}
+
+.cv-shell__skip:focus {
+  transform: none;
+}
+
+@media (min-width: breakpoints.$sidebar) {
+  .cv-shell {
+    display: grid;
+    grid-template-columns: min(var(--cv-sidebar-width), 25%) minmax(0, 1fr);
+    align-items: start;
+  }
+}

@@ -9,7 +9,7 @@ interface EducationSectionProps {
 
 export default function EducationSection({ entries, title = 'Education' }: EducationSectionProps) {
   return (
-    <SectionWrapper title={title}>
+    <SectionWrapper id="education" title={title}>
       <ul className="cv-education">
         {entries.map((entry) => (
           <li key={entry.institution} className="cv-education__entry">

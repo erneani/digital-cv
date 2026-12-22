@@ -6,8 +6,14 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: var(--cv-scroll);
+  scroll-padding-block-start: var(--cv-space-lg);
+}
+
 body {
   margin: 0;
+  overflow-wrap: anywhere;
   font-family: var(--cv-font-body);
   line-height: var(--cv-leading-body);
   color: var(--cv-ink);
@@ -22,6 +28,16 @@ select {
 
 a {
   color: var(--cv-accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: var(--cv-focus-width);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
 }
 
 :focus-visible {

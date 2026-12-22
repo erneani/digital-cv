@@ -4,9 +4,9 @@ import ts from 'typescript'
 
 const source = resolve('src')
 const localDependencies = {
-  components: new Set(['components', 'types', 'i18n', 'routing', 'styles']),
+  components: new Set(['components', 'hooks', 'types', 'i18n', 'routing', 'styles']),
   content: new Set(['content', 'types']),
-  hooks: new Set(['hooks', 'types']),
+  hooks: new Set(['hooks', 'routing', 'types']),
   i18n: new Set(['i18n', 'types']),
   routing: new Set(['routing', 'types']),
   styles: new Set(['styles']),

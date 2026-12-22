@@ -1,10 +1,20 @@
+.cv-profile {
+  padding-inline-start: clamp(var(--cv-space-sm), 3vw, var(--cv-space-lg));
+  border-inline-start: var(--cv-mark-width) solid var(--cv-accent);
+}
+
 .cv-profile__name {
   margin: 0;
-  font-size: 1.5rem;
+  font: 700 var(--cv-size-hero) / var(--cv-leading-display) var(--cv-font-display);
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
 }
 
 .cv-profile__role {
-  margin: var(--cv-space-xs) 0;
+  margin: var(--cv-space-sm) 0;
+  color: var(--cv-accent);
+  font-size: var(--cv-size-role);
+  font-weight: 700;
 }
 
 .cv-profile__contact {
@@ -18,5 +28,7 @@
 }
 
 .cv-profile__intro {
-  margin-block: var(--cv-space-md) 0;
+  max-inline-size: 56ch;
+  margin-block: var(--cv-space-lg) 0;
+  font-size: var(--cv-size-role);
 }

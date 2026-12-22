@@ -1,0 +1,91 @@
+.design-reference {
+  max-inline-size: min(100%, var(--cv-shell-max));
+  margin-inline: auto;
+  padding: var(--cv-space-lg) clamp(var(--cv-space-md), 5vw, var(--cv-space-xxl)) var(--cv-space-xl);
+}
+
+.design-reference__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cv-space-md);
+  margin-block-end: var(--cv-space-xl);
+}
+
+.design-reference__title,
+.design-reference__group-title {
+  margin-block: 0 var(--cv-space-sm);
+  font: 700 var(--cv-size-heading) / var(--cv-leading-display) var(--cv-font-display);
+}
+
+.design-reference__title {
+  padding-inline-start: var(--cv-space-md);
+  border-inline-start: var(--cv-mark-width) solid var(--cv-accent);
+}
+
+.design-reference__intro,
+.design-reference__group > p {
+  max-inline-size: var(--cv-measure);
+}
+
+.design-reference__group {
+  margin-block-start: var(--cv-space-xl);
+  padding-block-start: var(--cv-space-lg);
+  border-block-start: var(--cv-rule-width) solid var(--cv-rule);
+}
+
+.design-reference__type-sample {
+  font: 700 var(--cv-size-heading) / var(--cv-leading-display) var(--cv-font-display);
+}
+
+.design-reference__tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--cv-space-md);
+}
+
+.design-reference__token {
+  min-inline-size: 0;
+  padding: var(--cv-space-md);
+  border: var(--cv-rule-width) solid var(--cv-rule);
+  overflow-wrap: anywhere;
+}
+
+.design-reference__token dd {
+  margin: var(--cv-space-xs) 0 0;
+}
+
+.design-reference__usage {
+  display: block;
+  color: var(--cv-ink-muted);
+  font-size: var(--cv-text-sm);
+}
+
+.design-reference__swatch {
+  display: inline-block;
+  inline-size: var(--cv-space-lg);
+  block-size: var(--cv-space-md);
+  margin-inline-end: var(--cv-space-sm);
+  border: var(--cv-rule-width) solid var(--cv-control-rule);
+  vertical-align: middle;
+}
+
+.design-reference__swatch--paper {
+  background-color: var(--cv-bg);
+}
+.design-reference__swatch--ink {
+  background-color: var(--cv-ink);
+}
+.design-reference__swatch--muted {
+  background-color: var(--cv-ink-muted);
+}
+.design-reference__swatch--rule {
+  background-color: var(--cv-rule);
+}
+.design-reference__swatch--control {
+  background-color: var(--cv-control-rule);
+}
+.design-reference__swatch--accent {
+  background-color: var(--cv-accent);
+}

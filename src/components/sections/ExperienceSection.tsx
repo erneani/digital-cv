@@ -14,7 +14,7 @@ export default function ExperienceSection({
   technologiesLabel = 'Technologies',
 }: ExperienceSectionProps) {
   return (
-    <SectionWrapper title={title}>
+    <SectionWrapper id="experience" title={title}>
       <div className="cv-experience">
         {entries.map((entry) => (
           <article key={entry.id} className="cv-experience__entry">

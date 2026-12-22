@@ -1,12 +1,11 @@
 .cv-section {
   margin-block-start: var(--cv-space-xl);
+  padding-block-start: var(--cv-space-lg);
+  border-block-start: var(--cv-rule-width) solid var(--cv-rule);
 }
 
 .cv-section__title {
-  margin-block: 0 var(--cv-space-md);
-  padding-block: var(--cv-space-xs);
-  border-block: 1px solid var(--cv-rule);
-  font-size: var(--cv-text-sm);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  margin-block: 0 var(--cv-space-lg);
+  font: 700 var(--cv-size-heading) / var(--cv-leading-display) var(--cv-font-display);
+  letter-spacing: -0.03em;
 }

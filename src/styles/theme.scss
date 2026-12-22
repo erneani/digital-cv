@@ -1,28 +1,50 @@
+@use './breakpoints';
+
 :root {
-  color-scheme: light;
-  --cv-bg: #f8f7fa;
-  --cv-ink: #241f2a;
-  --cv-ink-muted: #544951;
-  --cv-rule: #c9bec6;
-  --cv-accent: #ad1d38;
-  --cv-font-body: 'Courier Prime', 'Courier New', monospace;
+  color-scheme: light dark;
+  --cv-bg: light-dark(#f8f7fa, #201a24);
+  --cv-ink: light-dark(#241f2a, #f8edf1);
+  --cv-ink-muted: light-dark(#544951, #cbbdc5);
+  --cv-rule: light-dark(#c9bec6, #675762);
+  --cv-control-rule: light-dark(#76636e, #a78f9f);
+  --cv-accent: light-dark(#ad1d38, #ff91a5);
+  --cv-font-body: system-ui, sans-serif;
+  --cv-font-display: Georgia, 'Times New Roman', serif;
   --cv-leading-body: 1.6;
+  --cv-leading-display: 1.08;
+  --cv-size-hero: clamp(2.35rem, 7.3vw, 6rem);
+  --cv-size-heading: clamp(2rem, 4vw, 2.6rem);
+  --cv-size-role: 1.125rem;
+  --cv-text-sm: 0.875rem;
   --cv-space-xs: 0.25rem;
   --cv-space-sm: 0.5rem;
   --cv-space-md: 1rem;
   --cv-space-lg: 1.5rem;
   --cv-space-xl: 3rem;
+  --cv-space-xxl: 5rem;
   --cv-measure: 68ch;
-  --cv-text-sm: 0.875rem;
+  --cv-shell-max: 80rem;
+  --cv-sidebar-width: 16rem;
+  --cv-sidebar-breakpoint: #{breakpoints.$sidebar};
+  --cv-control-hit: 2.75rem;
+  --cv-rule-width: 1px;
+  --cv-mark-width: 3px;
   --cv-focus-width: 2px;
   --cv-focus-offset: 3px;
+  --cv-elevation-flat: none;
+  --cv-scroll: smooth;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --cv-bg: #201a24;
-  --cv-ink: #f8edf1;
-  --cv-ink-muted: #cbbdc5;
-  --cv-rule: #675762;
-  --cv-accent: #ff91a5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --cv-scroll: auto;
+  }
 }

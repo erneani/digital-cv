@@ -1,0 +1,15 @@
+.theme-control {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cv-space-sm);
+}
+
+.theme-control__select {
+  min-block-size: var(--cv-control-hit);
+  padding: var(--cv-space-sm);
+  border: var(--cv-rule-width) solid var(--cv-control-rule);
+  color: var(--cv-ink);
+  background: var(--cv-bg);
+  box-shadow: var(--cv-elevation-flat);
+  cursor: pointer;
+}

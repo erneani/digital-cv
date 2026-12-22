@@ -9,7 +9,7 @@ export default function CV({ data, locale }: { data: CVData; locale: Locale }) {
   const { sections } = labelsFor(locale)
 
   return (
-    <main className="cv">
+    <main className="cv" id="cv-content" tabIndex={-1}>
       <ProfileSection
         name={data.name}
         title={data.title}

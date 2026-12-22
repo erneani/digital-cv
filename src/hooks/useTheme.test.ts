@@ -4,41 +4,42 @@ import { useTheme } from './useTheme'
 
 beforeEach(() => {
   localStorage.clear()
-  document.documentElement.removeAttribute('data-theme')
+  delete document.documentElement.dataset.theme
 })
 
 describe('useTheme', () => {
-  it('defaults to light when OS prefers light', () => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList)
+  it('lets CSS follow the system by default', () => {
     const { result } = renderHook(() => useTheme())
-    expect(result.current.theme).toBe('light')
+    expect(result.current.theme).toBe('system')
+    expect(document.documentElement.dataset.theme).toBeUndefined()
   })
 
-  it('defaults to dark when OS prefers dark', () => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList)
-    const { result } = renderHook(() => useTheme())
-    expect(result.current.theme).toBe('dark')
-  })
-
-  it('reads persisted theme from localStorage over OS preference', () => {
+  it('restores and resets an explicit choice', () => {
     localStorage.setItem('cv-theme', 'dark')
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList)
     const { result } = renderHook(() => useTheme())
     expect(result.current.theme).toBe('dark')
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    act(() => result.current.chooseTheme('light'))
+    expect(localStorage.getItem('cv-theme')).toBe('light')
+    act(() => result.current.chooseTheme('system'))
+    expect(localStorage.getItem('cv-theme')).toBeNull()
+    expect(document.documentElement.dataset.theme).toBeUndefined()
   })
 
-  it('toggle switches theme and persists to localStorage', () => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList)
-    const { result } = renderHook(() => useTheme())
-    act(() => result.current.toggle())
-    expect(result.current.theme).toBe('dark')
-    expect(localStorage.getItem('cv-theme')).toBe('dark')
-  })
-
-  it('toggle updates data-theme attribute on <html>', () => {
-    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: false } as MediaQueryList)
-    const { result } = renderHook(() => useTheme())
-    act(() => result.current.toggle())
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
+  it('continues to apply choices when storage is denied', () => {
+    const fail = () => {
+      throw new DOMException('Storage denied', 'SecurityError')
+    }
+    const read = vi.spyOn(Storage.prototype, 'getItem').mockImplementation(fail)
+    const write = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(fail)
+    try {
+      const { result } = renderHook(() => useTheme())
+      expect(result.current.theme).toBe('system')
+      act(() => result.current.chooseTheme('dark'))
+      expect(document.documentElement.dataset.theme).toBe('dark')
+    } finally {
+      read.mockRestore()
+      write.mockRestore()
+    }
   })
 })
